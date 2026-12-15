@@ -2,6 +2,7 @@
 #include "constant.h"
 
 #include <stdlib.h>
+#include <string.h>
 
 ClassData* get_base_hero_classes() {
     ClassData* hero_classes = malloc(sizeof(ClassData) * HERO_CLASS_AMOUNT);
@@ -22,4 +23,17 @@ ClassData* get_base_hero_classes() {
     hero_classes[ARCHER].class_identifier = ARCHER;
 
     return hero_classes;
+}
+
+Hero* get_hero(char *name, ClassData class_data){
+    Hero* hero = malloc(sizeof(Hero));
+
+    strcat(hero->name, name);
+
+    hero->class_data = class_data;
+    hero->experience = 0;
+    hero->level = 1;
+    hero->load_capacity = HERO_BASE_LOAD_CAPACITY;
+
+    return hero;
 }

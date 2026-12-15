@@ -46,5 +46,7 @@ typedef struct{
 ClassData* get_base_entity_classes();
 ClassData* get_base_hero_classes();
 
+Hero* get_hero(char *name, ClassData class_data);
+
 
 #endif
