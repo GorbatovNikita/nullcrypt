@@ -5,6 +5,8 @@
 #define ENEMY_CLASS_AMOUNT 4
 #define ENEMY_LEVEL_MODIFIER 0.25
 
+//TODO: Generate stats
+
 // Orc's base stats
 #define ORC_STRENGTH 0
 #define ORC_AGILITY 0
