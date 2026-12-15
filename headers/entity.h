@@ -4,22 +4,20 @@
 #include "item.h"
 
 typedef enum{
-
-    // Hero Classes
     SWORDSMAN,
     ARCHER,
     MAGE,
+} ClassHero;
 
-    // Enemy Classes
+typedef enum{
     ORC,
     GOBLIN,
     DRAGON,
     SLIME,
-
-} Class;
+} ClassEntity;
 
 typedef struct {
-    Class class_identifier;
+    int class_identifier;
     float strength;
     float agility;
     float health;
