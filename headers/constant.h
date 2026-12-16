@@ -59,6 +59,8 @@
 #define ENCHANTMENT_AMOUNT 4
 #define TIER_AMOUNT 4
 
+#define BASE_ITEM_AMOUNT 3
+
 
 
 #endif

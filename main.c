@@ -2,9 +2,10 @@
 #include <stdlib.h>
 
 #include "entity.h"
+#include "item.h"
 
-int main(int argc, char** argv)
+int main()
 {
-
+    
     return 0;
 }

@@ -46,7 +46,14 @@ typedef struct{
 ClassData* get_base_entity_classes();
 ClassData* get_base_hero_classes();
 
-Hero* get_hero(char *name, ClassData class_data);
+Hero* get_hero(char *name, 
+    ClassData class_data, int level, int experience,
+    Enchantment* _enchantment_list,
+    ItemClass* _item_class_list,
+    Tier* _tier_list
+);
 
+void attack(int* health, int damage);
+float get_damage(ClassData class_data, int dice_value);
 
 #endif

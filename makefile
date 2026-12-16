@@ -1,6 +1,6 @@
 CC = gcc
 
-CFLAGS = -Iheaders
+CFLAGS = -Iheaders 
 
 DEPFLAGS = -MMD -MP
 
@@ -19,7 +19,9 @@ ALL_OBJECTS = $(MAIN_OBJ) $(OBJECTS)
 
 DEPS = $(ALL_OBJECTS:.o=.d)
 
-.PHONY: all clean rebuild
+ARCHIVE = project.zip
+
+.PHONY: all clean rebuild archive run
 
 all: $(TARGET)
 
@@ -36,7 +38,14 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 
 -include $(DEPS)
 
+run: ${TARGET}
+	./${TARGET}
+
 clean:
 	rm -rf $(OBJ_DIR) $(TARGET)
+
+archive:
+	rm -f $(ARCHIVE)
+	zip -r $(ARCHIVE) .
 
 rebuild: clean all

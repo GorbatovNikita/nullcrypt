@@ -6,8 +6,10 @@
 #include <stdio.h>
 
 
-int set_item_class_list(ItemClass *_item_class_list)
+ItemClass* get_item_class_list()
 {
+    ItemClass* item_class_list = malloc(sizeof(ItemClass) * ITEM_CLASS_AMOUNT);
+
     // setting sword
 
     ItemClass sword;
@@ -46,16 +48,18 @@ int set_item_class_list(ItemClass *_item_class_list)
 
     // setting list
 
-    _item_class_list[0] = sword;
-    _item_class_list[1] = staff;
-    _item_class_list[2] = bow;
-    _item_class_list[3] = shield;
+    item_class_list[SWORD] = sword;
+    item_class_list[STAFF] = staff;
+    item_class_list[BOW] = bow;
+    item_class_list[SHIELD] = shield;
 
-    return 0;
+    return item_class_list;
 }
 
-int set_enchantment_list(Enchantment *_enchantment_list)
+Enchantment* get_enchantment_list()
 {
+    Enchantment* enchantment_list = malloc(sizeof(Enchantment) * ENCHANTMENT_AMOUNT);
+
     //setting strength
 
     Enchantment strength;
@@ -95,17 +99,19 @@ int set_enchantment_list(Enchantment *_enchantment_list)
 
     //setting list
 
-    _enchantment_list[0] = strength;
-    _enchantment_list[1] = agility;
-    _enchantment_list[2] = health;
-    _enchantment_list[3] = blank;
+    enchantment_list[STRENGTH] = strength;
+    enchantment_list[AGILITY] = agility;
+    enchantment_list[HEALTH] = health;
+    enchantment_list[BLANK] = blank;
 
-    return 0;
+    return enchantment_list;
 }
 
-int set_tier_list(Tier *_tier_list)
+Tier* get_tier_list()
 {
     //setting common
+
+    Tier* tier_list = malloc(sizeof(Tier) * TIER_AMOUNT);
 
     Tier common;
     common.title = "Обычный ";
@@ -134,18 +140,22 @@ int set_tier_list(Tier *_tier_list)
     legendary.type = LEGENDARY;
 
 
-    _tier_list[0] = common;
-    _tier_list[1] = rare;
-    _tier_list[2] = epic;
-    _tier_list[3] = legendary;
+    tier_list[COMMON] = common;
+    tier_list[RARE] = rare;
+    tier_list[EPIC] = epic;
+    tier_list[LEGENDARY] = legendary;
 
-
-    return 0;
+    return tier_list;
 }
 
 
-int set_random_item(Item *item, Enchantment *_enchantment_list, ItemClass *_item_class_list, Tier *_tier_list)
+Item* get_random_item(
+    Enchantment* _enchantment_list,
+    ItemClass* _item_class_list,
+    Tier* _tier_list)
 {
+    Item* item = malloc(sizeof(Item));
+
     int enchantment_idx, item_class_idx, tier;
     char title[100] = "";
 
@@ -160,19 +170,19 @@ int set_random_item(Item *item, Enchantment *_enchantment_list, ItemClass *_item
 
     if(tier <= 2)
     {
-        item_tier = _tier_list[3];
+        item_tier = _tier_list[LEGENDARY];
     }    
     else if(tier > 2 && tier <= 10)
     {
-        item_tier = _tier_list[2];
+        item_tier = _tier_list[EPIC];
     }
     else if(tier > 10 && tier <= 25)
     {
-        item_tier = _tier_list[1];
+        item_tier = _tier_list[RARE];
     }
     else
     {
-        item_tier = _tier_list[0];
+        item_tier = _tier_list[COMMON];
     }
 
     snprintf(title, sizeof(title), "%s%s%s",
@@ -187,7 +197,7 @@ int set_random_item(Item *item, Enchantment *_enchantment_list, ItemClass *_item
 
     strcat(item->title, title);
 
-    return EXIT_SUCCESS;
+    return item;
 
 }
 
@@ -210,16 +220,21 @@ int set_item(Item *item, Enchantment enchantment, ItemClass item_class, Tier ite
          
 }
 
-int set_base_items_list(Item *item, Enchantment *_enchantment_list, ItemClass *_item_class_list, Tier *_tier_list)
+Item* get_base_items_list(
+    Enchantment* _enchantment_list,
+    ItemClass* _item_class_list,
+    Tier* _tier_list)
 {
+
     //setting up a base sword
-    set_item(&item[0], _enchantment_list[3], _item_class_list[0], _tier_list[0]);
+    Item* items = malloc(sizeof(Item) * BASE_ITEM_AMOUNT);
+    set_item(&items[0], _enchantment_list[BLANK], _item_class_list[SWORD], _tier_list[COMMON]);
 
     //setting up a base staff
-    set_item(&item[1], _enchantment_list[3], _item_class_list[1], _tier_list[0]);
+    set_item(&items[1], _enchantment_list[BLANK], _item_class_list[STAFF], _tier_list[COMMON]);
 
     //setting up a base bow
-    set_item(&item[2], _enchantment_list[3], _item_class_list[2], _tier_list[0]);
+    set_item(&items[2], _enchantment_list[BLANK], _item_class_list[BOW], _tier_list[COMMON]);
 
-    return EXIT_SUCCESS;
+    return items;
 }
