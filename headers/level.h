@@ -30,8 +30,8 @@ typedef struct Level
     
 } Level;
 
-int set_game_mode(int difficulty, char *title, GameMode *game_mode);
+GameMode* get_game_mode(int difficulty, char *title);
 
-int generate_map(GameMode *difficulty, Level *start_node);
+Level* get_map(GameMode *difficulty);
 
 #endif

@@ -10,17 +10,9 @@
     Fills the value of given GameMode obj
 */
 
-int set_game_mode(int difficulty, char title[11], GameMode *mode)
+GameMode* get_game_mode(int difficulty, char *title)
 {
-    if(difficulty <= 1)
-    {
-        return ERROR_BAD_DIFFICULTY;
-    }
-
-    if(!*title)
-    {
-        return ERROR_BAD_GAMEMODE_TITLE;
-    }
+    GameMode* mode = malloc(sizeof(GameMode));
 
     int length = (difficulty + 1) * 4;
     int clear = 4;
@@ -37,7 +29,7 @@ int set_game_mode(int difficulty, char title[11], GameMode *mode)
 
     mode->multiplier = 0.5 * difficulty;
 
-    return EXIT_SUCCESS;
+    return mode;
 }
 
 int *_get_levelmap_data(GameMode difficulty)
@@ -64,8 +56,9 @@ int *_get_levelmap_data(GameMode difficulty)
     return levelmap_data;
 }
 
-int generate_map(GameMode *difficulty, Level *start_node)
+Level* get_map(GameMode *difficulty)
 {
+    Level* start_node = malloc(sizeof(Level));
     int length = difficulty->length;
     int *levelmap_data = _get_levelmap_data(*difficulty);
     
@@ -84,5 +77,5 @@ int generate_map(GameMode *difficulty, Level *start_node)
 
     free(levelmap_data);
 
-    return EXIT_SUCCESS;
+    return start_node;
 }

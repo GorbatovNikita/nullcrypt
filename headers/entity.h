@@ -4,22 +4,20 @@
 #include "item.h"
 
 typedef enum{
-
-    // Hero Classes
     SWORDSMAN,
     ARCHER,
     MAGE,
+} ClassHero;
 
-    // Enemy Classes
+typedef enum{
     ORC,
     GOBLIN,
     DRAGON,
     SLIME,
-
-} Class;
+} ClassEntity;
 
 typedef struct {
-    Class class_identifier;
+    int class_identifier;
     float strength;
     float agility;
     float health;
@@ -48,5 +46,14 @@ typedef struct{
 ClassData* get_base_entity_classes();
 ClassData* get_base_hero_classes();
 
+Hero* get_hero(char *name, 
+    ClassData class_data, int level, int experience,
+    Enchantment* _enchantment_list,
+    ItemClass* _item_class_list,
+    Tier* _tier_list
+);
+
+void attack(float* health, int damage);
+float get_damage(ClassData class_data, int dice_value);
 
 #endif

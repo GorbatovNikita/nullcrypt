@@ -48,7 +48,7 @@ typedef struct ItemClass
 
 } ItemClass;
 
-typedef struct Tier
+typedef struct
 {
     char *title;
     TierType type;
@@ -65,11 +65,23 @@ typedef struct Item
     float health;
 } Item;
 
-int set_random_item(Item *item, Enchantment *_enchantment_list, ItemClass *_item_class_list, Tier *_tier_list);
-int set_enchantment_list(Enchantment *_enchantment_list);
-int set_item_class_list(ItemClass *_item_class_list);
-int set_tier_list(Tier *_tier_list);
+Item* get_random_item(
+    Enchantment* _enchantment_list,
+    ItemClass* _item_class_list,
+    Tier* _tier_list
+);
+Item* get_base_items_list(
+    Enchantment* _enchantment_list,
+    ItemClass* _item_class_list,
+    Tier* _tier_list
+);
+
+Enchantment* get_enchantment_list();
+ItemClass* get_item_class_list();
+Tier* get_tier_list();
+
+
 int set_item(Item *item, Enchantment enchantment, ItemClass item_class, Tier tier);
-int set_base_items_list(Item *item, Enchantment *_enchantment_list, ItemClass *_item_class_list, Tier *_tier_list);
+
 
 #endif
