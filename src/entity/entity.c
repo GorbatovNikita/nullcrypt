@@ -3,7 +3,7 @@
 
 #include <stdlib.h>
 
-void attack(int* health, int damage){
+void attack(float* health, int damage){
     health -= damage;
 }
 

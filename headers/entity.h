@@ -53,7 +53,7 @@ Hero* get_hero(char *name,
     Tier* _tier_list
 );
 
-void attack(int* health, int damage);
+void attack(float* health, int damage);
 float get_damage(ClassData class_data, int dice_value);
 
 #endif
