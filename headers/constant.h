@@ -5,28 +5,25 @@
 #define ENEMY_CLASS_AMOUNT 4
 #define ENEMY_LEVEL_MODIFIER 0.25
 
-//TODO: Generate stats
+// Orc
+#define ORC_STRENGTH 3
+#define ORC_AGILITY 2
+#define ORC_HEALTH 45
 
-// Orc's base stats
-#define ORC_STRENGTH 0
-#define ORC_AGILITY 0
-#define ORC_HEALTH 0
+// Goblin
+#define GOBLIN_STRENGTH 2
+#define GOBLIN_AGILITY 5
+#define GOBLIN_HEALTH 30
 
-// Goblin's base stats
-#define GOBLIN_STRENGTH 0
-#define GOBLIN_AGILITY 0
-#define GOBLIN_HEALTH 0
+// Dragon
+#define DRAGON_STRENGTH 4
+#define DRAGON_AGILITY 3
+#define DRAGON_HEALTH 75
 
-// Dragon's base stats
-#define DRAGON_STRENGTH 0
-#define DRAGON_AGILITY 0
-#define DRAGON_HEALTH 0
-
-//Slime's base stats
-#define SLIME_STRENGTH 0
-#define SLIME_AGILITY 0
-#define SLIME_HEALTH 0
-
+// Slime
+#define SLIME_STRENGTH 1
+#define SLIME_AGILITY 1
+#define SLIME_HEALTH 35
 // Hero
 
 #define HERO_CLASS_AMOUNT 3
@@ -61,6 +58,14 @@
 
 #define BASE_ITEM_AMOUNT 3
 
+//UI
+#define MENU_WIDTH 35
+#define HEALTHBAR_LENGTH 20
 
+//Saves
+#define SAVE_DIRECTORY "saves"
+#define SAVE_EXTENSION ".sav"
+#define SAVE_MAGIC 0x52504753
+#define SAVE_VERSION 1
 
 #endif

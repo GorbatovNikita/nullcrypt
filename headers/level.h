@@ -1,9 +1,6 @@
 #ifndef LEVEL_H
 #define LEVEL_H
 
-/*
-Level lengths that are associated with different difficulty types
-*/
 
 typedef struct GameMode
 {

@@ -43,6 +43,7 @@ run: ${TARGET}
 
 clean:
 	rm -rf $(OBJ_DIR) $(TARGET)
+	rm -rf saves
 
 archive:
 	rm -f $(ARCHIVE)

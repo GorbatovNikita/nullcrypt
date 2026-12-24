@@ -1,6 +1,17 @@
 #include "util.h"
 
 #include <stdlib.h>
+#include <time.h>
+
+void delay(int time_millis)
+{
+    clock_t start = clock();
+
+    while ((clock() - start) * 1000 / CLOCKS_PER_SEC < time_millis)
+    {
+        
+    }
+}
 
 
 void shuffle(int *array, int size)
@@ -18,5 +29,5 @@ void shuffle(int *array, int size)
 
 short int roll_dice()
 {
-    return rand() % 16 + 1;
+    return rand() % 6 + 1;
 }
