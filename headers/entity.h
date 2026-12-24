@@ -14,7 +14,7 @@ typedef enum{
     GOBLIN,
     DRAGON,
     SLIME,
-} ClassEntity;
+} ClassEnemy;
 
 typedef struct {
     int class_identifier;
@@ -26,11 +26,15 @@ typedef struct {
 typedef struct{
     ClassData class_data;
 
+    float max_health;
+
     char name[11];
     int level;
     int experience;
+
     int load_capacity;
     Item *item_list;
+    int item_count;
 
 } Hero;
 
@@ -52,6 +56,8 @@ Hero* get_hero(char *name,
     ItemClass* _item_class_list,
     Tier* _tier_list
 );
+
+int add_item(Hero *hero, Item item);
 
 void attack(float* health, int damage);
 float get_damage(ClassData class_data, int dice_value);

@@ -1,7 +1,7 @@
 #ifndef ITEM_H
 #define ITEM_H
 
-//Enums for item's param description
+
 typedef enum ItemClassType
 {
     SWORD,
@@ -25,8 +25,6 @@ typedef enum TierType
     EPIC,
     LEGENDARY,
 } TierType;
-
-// Structs that are describing Item's parameters
 
 typedef struct Enchantment
 {
